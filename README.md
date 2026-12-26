@@ -37,28 +37,25 @@ make bootstrap
 This produces `build/blynn` and `build/classy` and checks that the
 rebuilt compiler reproduces itself byte for byte. It needs a C compiler,
 Make, a POSIX shell, awk and standard Unix tools. It works offline
-without GHC or the checked-in `classy`.
+without GHC or a prebuilt `classy`.
 
-Run `make check` to also compare the result with the checked-in compiler
-and compile and run the bignum example. `nix-build` performs the same
+Run `make check` to verify the historical compiler's SHA-256 with
+`sha256sum` or `shasum` and run the bignum example. `nix-build` performs the same
 checks and installs `bin/blynn` and `share/mini-haskell/classy`.
 
-See the [bootstrap notes](bootstrap/README.md) for the source bridge,
-`make replay` and the stage-by-stage [comparison with blynn-compiler](bootstrap/README.md#comparing-the-upstream-trees).
+With a full Git clone, `make replay` rebuilds historical compiler versions.
+To compare against a local clone of OriansJ’s blynn-compiler, run
+`make compare ORIANSJ=/path/to/blynn-compiler` with Python 3.7 or newer.
 
-### Testing with the checked-in compiler
+### Testing compiler changes
 
-After `make`, run `./check.sh classy.hs` to check self-compilation in two passes.
+The legacy scripts use `build/classy` and run `make bootstrap` if the
+compiler or VM is missing. They require Bash and `timeout` and keep
+intermediate programs under `build/`.
 
-- Run `classy` (compiler binary) on `classy.hs` (compiler source),
-  producing `classy2`
-- Run `classy2` on `classy.hs`, producing `classy3`
-- Check that `classy2` and `classy3` are identical
-
-If you've made a change to what `classy.hs` _outputs_, (e.g. an
-optimization to code generation), run `./check_compile.sh classy.hs`
-instead.  It adds another step to the same process in `check.sh` to
-ensure that the changes propagate.
+- `./check.sh classy.hs` compares two successive compilations.
+- `./check_compile.sh classy.hs` compares the second and third compilations
+  so that code generation changes can propagate.
 
 ## <a name="future-plans">Future plans</a>
 ### Bootstrapping
