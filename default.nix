@@ -5,7 +5,7 @@ stdenv.mkDerivation {
   src = lib.fileset.toSource {
     root = ./.;
     fileset = lib.fileset.unions [
-      ./Makefile ./blynn.c ./bootstrap ./classy.hs ./classy ./examples
+      ./Makefile ./blynn.c ./bootstrap ./classy.hs ./examples
     ];
   };
   buildFlags = [ "bootstrap" ];
