@@ -1,6 +1,6 @@
 CFLAGS ?= -ansi -O3
 
-.PHONY: all blynn bootstrap check replay
+.PHONY: all blynn bootstrap check replay compare
 all: blynn
 
 blynn build/blynn: blynn.c
@@ -15,3 +15,6 @@ replay: bootstrap
 
 check: bootstrap
 	sh bootstrap/check.sh
+
+compare: bootstrap
+	python3 -u bootstrap/compare.py "$(ORIANSJ)" "$(BLYNN)"
