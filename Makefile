@@ -1,6 +1,6 @@
 CFLAGS ?= -ansi -O3
 
-.PHONY: all blynn bootstrap
+.PHONY: all blynn bootstrap replay
 all: blynn
 
 blynn build/blynn: blynn.c
@@ -9,3 +9,6 @@ blynn build/blynn: blynn.c
 
 bootstrap: build/blynn
 	sh bootstrap/build.sh
+
+replay: bootstrap
+	sh bootstrap/replay.sh
