@@ -27,12 +27,28 @@ file whose contents are passed to the program, and `output` is the file
 to write the output to.
 
 ## Building
-### Requirements
-- An ANSI C compiler and `make`.  That's it!
+Run `make` to build just the VM at `./blynn`. The following command
+starts from a 335-byte ION program and builds each compiler in turn.
 
-### Testing
-To check self-compilation, run `./check.sh classy.hs`.  It does the
-following:
+```sh
+make bootstrap
+```
+
+This produces `build/blynn` and `build/classy` and checks that the
+rebuilt compiler reproduces itself byte for byte. It needs a C compiler,
+Make, a POSIX shell, awk and standard Unix tools. It works offline
+without GHC or the checked-in `classy`.
+
+Run `make check` to also compare the result with the checked-in compiler
+and compile and run the bignum example. `nix-build` performs the same
+checks and installs `bin/blynn` and `share/mini-haskell/classy`.
+
+See the [bootstrap notes](bootstrap/README.md) for the source bridge,
+`make replay` and the stage-by-stage [comparison with blynn-compiler](bootstrap/README.md#comparing-the-upstream-trees).
+
+### Testing with the checked-in compiler
+
+After `make`, run `./check.sh classy.hs` to check self-compilation in two passes.
 
 - Run `classy` (compiler binary) on `classy.hs` (compiler source),
   producing `classy2`
@@ -46,7 +62,7 @@ ensure that the changes propagate.
 
 ## <a name="future-plans">Future plans</a>
 ### Bootstrapping
-- [ ] Create bootstrapping path from original classy compiler
+- [x] Bootstrap from Ben Lynn’s original Classy compiler
 
 ### C runtime
 - [ ] Monadic I/O
