@@ -9,17 +9,11 @@ mkdir -p "$out/stages"
 
 . ./bootstrap/compile.sh
 
-compiler=bootstrap/lynn/parenthetically
-for name in exponentially practically singularity.seed; do
-    compile "$compiler" "bootstrap/lynn/$name" "$out/stages/$name.ion"
-    compiler=$out/stages/$name.ion
-done
-
-for name in singularity semantically stringy binary algebraically \
-            parity.hs fixity.hs typically.hs classy.hs; do
+compiler=$sources/parenthetically
+while read -r name; do
     compile "$compiler" "$sources/$name" "$out/stages/$name.ion"
     compiler=$out/stages/$name.ion
-done
+done < bootstrap/stages
 
 awk -f bootstrap/bridge.awk classy.hs > "$out/bridge.hs"
 compile "$compiler" "$out/bridge.hs" "$out/bridge.ion"
