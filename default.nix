@@ -1,15 +1,19 @@
 with import <nixpkgs> {};
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   name = "mini-haskell";
-  src = ./.;
+  src = lib.fileset.toSource {
+    root = ./.;
+    fileset = lib.fileset.unions [
+      ./Makefile ./blynn.c ./bootstrap ./classy.hs ./classy ./examples
+    ];
+  };
+  buildFlags = [ "bootstrap" ];
   doCheck = true;
-  buildInputs = [ gnumake gcc ];
-  checkPhase = ''
-     ./check_compile.sh classy.hs
-  '';
+  checkPhase = "sh bootstrap/check.sh";
   installPhase = ''
-    mkdir -p $out
-    cp blynn $out/bin
+    mkdir -p "$out/bin" "$out/share/mini-haskell"
+    cp build/blynn "$out/bin/blynn"
+    cp build/classy "$out/share/mini-haskell/classy"
   '';
 }
